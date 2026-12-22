@@ -238,7 +238,7 @@
             </div>
 
             <div class="session-meta-row">
-              <span class="meta-chip">${session.questions.length} أسئلة MCQ</span>
+              <span class="meta-chip">${session.questions.length} ${session.questions.length >= 3 && session.questions.length <= 10 ? "أسئلة" : "سؤال"} MCQ</span>
               ${diffHtml ? `<div class="diff-pills" dir="ltr">${diffHtml}</div>` : ""}
             </div>
 
