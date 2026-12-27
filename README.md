@@ -14,7 +14,10 @@ mozakara-it/
     │   ├── registry.js   # مدير السيشنات المركزي (التحقق من البنية وتوزيع الصعوبة)
     │   ├── session1.js   # أسئلة IT Session 1 (الصفحات 1 – 24، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
     │   ├── session2.js   # أسئلة IT Session 2 (الصفحات 25 – 40، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
-    │   └── session3.js   # أسئلة IT Session 3 (Operating Systems، 20 سؤال: 10 Easy, 5 Medium, 5 Hard)
+    │   ├── session3.js   # أسئلة IT Session 3 (Operating Systems، 20 سؤال: 10 Easy, 5 Medium, 5 Hard)
+    │   ├── session4.js   # أسئلة IT Session 4 (Data Communications، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
+    │   ├── session5.js   # أسئلة IT Session 5 (Web Programming، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
+    │   └── web-essays.js # أسئلة برمجة الويب المقالية العملية (HTML)
     ├── storage.js        # حفظ واسترجاع أعلى النتائج وتاريخ آخر محاولة عبر LocalStorage
     └── app.js            # محرك الاختبار ولوحة النتائج والمراجعة
 ```

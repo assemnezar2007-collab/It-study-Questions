@@ -72,6 +72,30 @@
       }
     },
 
+    getEssayState(essayId) {
+      const key = `${STORAGE_KEY}_essay_${essayId}`;
+      try {
+        const raw = global.localStorage.getItem(key);
+        if (!raw) return { checkedParts: [], draftCode: "" };
+        const parsed = JSON.parse(raw);
+        return {
+          checkedParts: Array.isArray(parsed.checkedParts) ? parsed.checkedParts : [],
+          draftCode: typeof parsed.draftCode === "string" ? parsed.draftCode : ""
+        };
+      } catch (err) {
+        return { checkedParts: [], draftCode: "" };
+      }
+    },
+
+    saveEssayState(essayId, essayState) {
+      const key = `${STORAGE_KEY}_essay_${essayId}`;
+      try {
+        global.localStorage.setItem(key, JSON.stringify(essayState));
+      } catch (err) {
+        // Ignore storage restriction errors
+      }
+    },
+
     formatArabicDate(isoString) {
       if (!isoString) return "";
       try {

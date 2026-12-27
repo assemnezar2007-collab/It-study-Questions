@@ -31,6 +31,7 @@
       <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
         <a href="#home" class="nav-link active" data-nav="home">الرئيسية</a>
         <a href="#sessions" class="nav-link" data-nav="sessions">السيشنات</a>
+        <a href="#web-essays" class="nav-link" data-nav="web-essays">أسئلة برمجة الويب</a>
         <a href="#about" class="nav-link" data-nav="about">عن المنصة</a>
       </nav>
 
@@ -116,7 +117,7 @@
                 كل Session مستقلة تماماً ومبنية على محتواها العلمي مع شروحات مفصّلة بالعربية والإنجليزية لكل سؤال.
               </p>
             </div>
-            <div class="sessions-count-pill" id="sessionsCountPill" dir="ltr">3 Sessions</div>
+            <div class="sessions-count-pill" id="sessionsCountPill" dir="ltr">5 Sessions</div>
           </div>
 
           <div class="sessions-grid" id="sessionsGrid">
@@ -342,6 +343,37 @@
         </div>
       </div>
     </section>
+    <!-- ==================== WEB PROGRAMMING ESSAYS VIEW ==================== -->
+    <section id="webEssaysView" class="view web-essays-view" aria-live="polite">
+      <div class="container web-essays-container">
+        <div class="quiz-topbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="backFromWebEssaysBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+            <span>العودة للرئيسية</span>
+          </button>
+
+          <div class="quiz-session-meta">
+            <span class="quiz-session-badge">أسئلة برمجة الويب</span>
+            <span class="quiz-counter" dir="ltr">HTML Practical Essays</span>
+          </div>
+        </div>
+
+        <div class="web-essays-hero">
+          <span class="section-eyebrow">تطبيق عملي — HTML</span>
+          <h1 class="section-title">أسئلة برمجة الويب</h1>
+          <p class="section-subtitle">
+            أسئلة مقالية عملية مقسّمة إلى أجزاء واضحة لتدريبك على كتابة صفحات HTML كاملة وتطبيق التاجات الأساسية بيدك، مع معاينة حية وحل نموذجي للمراجعة.
+          </p>
+        </div>
+
+        <div id="webEssaysContainer" class="web-essays-list">
+          <!-- Rendered dynamically from web-essays.js -->
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -360,6 +392,9 @@
   <script src="js/data/session1.js"></script>
   <script src="js/data/session2.js"></script>
   <script src="js/data/session3.js"></script>
+  <script src="js/data/session4.js"></script>
+  <script src="js/data/session5.js"></script>
+  <script src="js/data/web-essays.js"></script>
 
   <!-- Core Application Logic -->
   <script src="js/storage.js"></script>

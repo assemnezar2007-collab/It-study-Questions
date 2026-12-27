@@ -9,7 +9,7 @@
 
   // Application State
   const state = {
-    currentView: "home", // "home" | "quiz" | "results"
+    currentView: "home", // "home" | "quiz" | "results" | "web-essays"
     activeSession: null,
     questionIndex: 0,
     selectedOption: null,
@@ -28,6 +28,9 @@
     homeView: document.getElementById("homeView"),
     quizView: document.getElementById("quizView"),
     resultsView: document.getElementById("resultsView"),
+    webEssaysView: document.getElementById("webEssaysView"),
+    backFromWebEssaysBtn: document.getElementById("backFromWebEssaysBtn"),
+    webEssaysContainer: document.getElementById("webEssaysContainer"),
 
     startStudyingBtn: document.getElementById("startStudyingBtn"),
     heroMetrics: document.getElementById("heroMetrics"),
@@ -95,11 +98,13 @@
   }
 
   /**
-   * Escapes HTML safely and highlights **key terms** inside explanations.
+   * Escapes HTML safely, highlights **key terms**, and renders `inline code`.
    */
   function formatExplanation(text) {
     const safe = escapeHtml(text);
-    return safe.replace(/\*\*(.+?)\*\*/g, '<mark class="term-highlight">$1</mark>');
+    return safe
+      .replace(/`([^`]+)`/g, '<code class="inline-code" dir="ltr">$1</code>')
+      .replace(/\*\*(.+?)\*\*/g, '<mark class="term-highlight">$1</mark>');
   }
 
   function getCheckIconSvg() {
@@ -131,6 +136,9 @@
     dom.homeView.classList.toggle("active", viewName === "home");
     dom.quizView.classList.toggle("active", viewName === "quiz");
     dom.resultsView.classList.toggle("active", viewName === "results");
+    if (dom.webEssaysView) {
+      dom.webEssaysView.classList.toggle("active", viewName === "web-essays");
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -598,10 +606,202 @@
   }
 
   /* ========================================================================
+     Web Programming Essay View (أسئلة برمجة الويب)
+     ======================================================================== */
+
+  function renderWebEssays() {
+    if (!dom.webEssaysContainer || !window.WebEssayRegistry) return;
+    const essays = window.WebEssayRegistry.getAll();
+
+    dom.webEssaysContainer.innerHTML = essays
+      .map((essay) => {
+        const saved = window.ProgressStorage.getEssayState(essay.id);
+        const checkedSet = new Set(saved.checkedParts);
+        const totalParts = essay.parts.length;
+        const doneCount = essay.parts.filter((p) => checkedSet.has(p.id)).length;
+        const donePercent = totalParts > 0 ? Math.round((doneCount / totalParts) * 100) : 0;
+        const initialCode = saved.draftCode ? saved.draftCode : essay.starterTemplate;
+
+        const focusTagsHtml = essay.focusTags
+          .map((t) => `<span class="essay-tag-chip" dir="ltr">${escapeHtml(t)}</span>`)
+          .join("");
+
+        const partsHtml = essay.parts
+          .map((part) => {
+            const isChecked = checkedSet.has(part.id);
+            const tagsHtml = part.tags
+              .map((tag) => `<code class="part-tag-pill" dir="ltr">${escapeHtml(tag)}</code>`)
+              .join("");
+            const reqsHtml = part.requirements
+              .map((req) => `<li>${formatExplanation(req)}</li>`)
+              .join("");
+
+            return `
+              <div class="essay-part-card ${isChecked ? "part-done" : ""}" data-part-card="${escapeHtml(part.id)}">
+                <div class="essay-part-top">
+                  <label class="part-check-label">
+                    <input
+                      type="checkbox"
+                      class="part-checkbox"
+                      data-essay-id="${escapeHtml(essay.id)}"
+                      data-part-id="${escapeHtml(part.id)}"
+                      ${isChecked ? "checked" : ""}
+                    />
+                    <span class="part-number-badge">الجزء ${part.number}</span>
+                    <h3 class="part-title">${escapeHtml(part.title)}</h3>
+                  </label>
+                  <span class="part-points-badge">${part.points} درجات</span>
+                </div>
+
+                <div class="part-tags-row" dir="ltr">${tagsHtml}</div>
+
+                <ul class="part-reqs-list">
+                  ${reqsHtml}
+                </ul>
+              </div>
+            `;
+          })
+          .join("");
+
+        const tagsTableHtml = essay.tagsSummary
+          .map(
+            (item) => `
+              <div class="tag-ref-item">
+                <code class="tag-ref-code" dir="ltr">${escapeHtml(item.tag)}</code>
+                <span class="tag-ref-role">${escapeHtml(item.role)}</span>
+              </div>
+            `
+          )
+          .join("");
+
+        return `
+          <article class="essay-card" data-essay-card="${escapeHtml(essay.id)}">
+            <div class="essay-card-header">
+              <div class="essay-badges">
+                <span class="session-number" dir="ltr">${escapeHtml(essay.badge)}</span>
+                <span class="meta-chip">${escapeHtml(essay.level)}</span>
+                <span class="meta-chip essay-points-chip">${essay.totalPoints} درجة · ${totalParts} أجزاء</span>
+              </div>
+
+              <h2 class="essay-title">${escapeHtml(essay.title)}</h2>
+              <p class="essay-title-en" dir="ltr">${escapeHtml(essay.titleEn)}</p>
+              <p class="essay-scenario">${formatExplanation(essay.scenario)}</p>
+
+              <div class="essay-focus-wrap">
+                <span class="essay-focus-label">العناصر المطلوبة في الحل:</span>
+                <div class="essay-focus-tags">${focusTagsHtml}</div>
+              </div>
+            </div>
+
+            <div class="essay-checklist-progress">
+              <div class="summary-progress-meta">
+                <span>تقدّمك في تنفيذ أجزاء السؤال (ضع علامة ✓ بعد كتابة كل جزء)</span>
+                <strong data-essay-progress-text="${escapeHtml(essay.id)}">${doneCount} / ${totalParts} (${donePercent}%)</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-essay-progress-bar="${escapeHtml(essay.id)}" style="width: ${donePercent}%;"></div>
+              </div>
+            </div>
+
+            <div class="essay-parts-list">
+              ${partsHtml}
+            </div>
+
+            <div class="essay-note-box">
+              <strong>تنبيه مهم:</strong>
+              <span>${formatExplanation(essay.importantNote)}</span>
+            </div>
+
+            <!-- Student Code Editor & Live Preview -->
+            <div class="essay-workspace">
+              <div class="essay-workspace-head">
+                <div>
+                  <h3>جرّب كتابة حلك هنا (HTML Practice Editor)</h3>
+                  <p>اكتب كود HTML الخاص بك ثم اضغط «معاينة الكود» لمشاهدة النتيجة مباشرةً، ويتم حفظ مسوّدتك تلقائياً.</p>
+                </div>
+                <div class="essay-workspace-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-preview-essay="${escapeHtml(essay.id)}">معاينة الكود</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-reset-essay-code="${escapeHtml(essay.id)}">إعادة القالب</button>
+                </div>
+              </div>
+
+              <textarea
+                class="essay-code-editor"
+                dir="ltr"
+                spellcheck="false"
+                rows="12"
+                aria-label="محرر كتابة كود HTML"
+                data-essay-editor="${escapeHtml(essay.id)}"
+              >${escapeHtml(initialCode)}</textarea>
+
+              <div class="essay-preview-box hidden" data-essay-preview-box="${escapeHtml(essay.id)}">
+                <div class="essay-preview-bar">
+                  <span>المعاينة الحية للكود (Live Preview)</span>
+                  <button type="button" class="text-btn" data-close-preview="${escapeHtml(essay.id)}">إخفاء المعاينة</button>
+                </div>
+                <iframe
+                  class="essay-preview-frame"
+                  sandbox=""
+                  title="معاينة كود HTML"
+                  data-essay-preview-frame="${escapeHtml(essay.id)}"
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Collapsible Model Solution -->
+            <div class="essay-solution-wrap">
+              <div class="essay-solution-bar">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-toggle-solution="${escapeHtml(essay.id)}"
+                  aria-expanded="false"
+                >
+                  إظهار الحل النموذجي وشرح التاجات
+                </button>
+                <span class="storage-hint">حاول كتابة الحل بنفسك أولاً قبل إظهار الإجابة النموذجية</span>
+              </div>
+
+              <div class="essay-solution-panel hidden" data-solution-panel="${escapeHtml(essay.id)}">
+                <div class="solution-code-header">
+                  <h4>الحل النموذجي الكامل (Complete Model HTML Solution)</h4>
+                  <button type="button" class="btn btn-ghost btn-sm" data-copy-solution="${escapeHtml(essay.id)}">نسخ الكود</button>
+                </div>
+                <pre class="solution-code-block" dir="ltr"><code>${escapeHtml(essay.modelCode)}</code></pre>
+
+                <div class="tags-ref-section">
+                  <h4>ملخص سريع لأهم التاجات المستخدمة</h4>
+                  <div class="tags-ref-grid">
+                    ${tagsTableHtml}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function openWebEssaysView() {
+    if (!confirmLeaveQuizIfNeeded()) return;
+    dom.navLinks.classList.remove("open");
+    dom.navToggle.setAttribute("aria-expanded", "false");
+    setActiveNavLink("web-essays");
+    renderWebEssays();
+    switchView("web-essays");
+  }
+
+  /* ========================================================================
      Navigation & Event Binding
      ======================================================================== */
 
   function navigateHomeSection(target) {
+    if (target === "web-essays") {
+      openWebEssaysView();
+      return;
+    }
+
     if (!confirmLeaveQuizIfNeeded()) return;
 
     dom.navLinks.classList.remove("open");
@@ -615,6 +815,9 @@
       dom.homeView.classList.add("active");
       dom.quizView.classList.remove("active");
       dom.resultsView.classList.remove("active");
+      if (dom.webEssaysView) {
+        dom.webEssaysView.classList.remove("active");
+      }
     }
 
     requestAnimationFrame(() => {
@@ -699,6 +902,122 @@
         renderReviewList();
       });
     });
+
+    // Web Programming Essays view interactions
+    if (dom.backFromWebEssaysBtn) {
+      dom.backFromWebEssaysBtn.addEventListener("click", () => {
+        navigateHomeSection("home");
+      });
+    }
+
+    if (dom.webEssaysContainer) {
+      dom.webEssaysContainer.addEventListener("change", (e) => {
+        const checkbox = e.target.closest(".part-checkbox");
+        if (!checkbox) return;
+
+        const essayId = checkbox.dataset.essayId;
+        const partId = checkbox.dataset.partId;
+        const essay = window.WebEssayRegistry.getAll().find((x) => x.id === essayId);
+        if (!essay) return;
+
+        const current = window.ProgressStorage.getEssayState(essayId);
+        const set = new Set(current.checkedParts);
+        if (checkbox.checked) {
+          set.add(partId);
+        } else {
+          set.delete(partId);
+        }
+        current.checkedParts = [...set];
+        window.ProgressStorage.saveEssayState(essayId, current);
+
+        const card = checkbox.closest(".essay-part-card");
+        if (card) card.classList.toggle("part-done", checkbox.checked);
+
+        const total = essay.parts.length;
+        const done = essay.parts.filter((p) => set.has(p.id)).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const textEl = dom.webEssaysContainer.querySelector(`[data-essay-progress-text="${essayId}"]`);
+        const barEl = dom.webEssaysContainer.querySelector(`[data-essay-progress-bar="${essayId}"]`);
+        if (textEl) textEl.textContent = `${done} / ${total} (${pct}%)`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      });
+
+      dom.webEssaysContainer.addEventListener("input", (e) => {
+        const editor = e.target.closest(".essay-code-editor");
+        if (!editor) return;
+        const essayId = editor.dataset.essayEditor;
+        const current = window.ProgressStorage.getEssayState(essayId);
+        current.draftCode = editor.value;
+        window.ProgressStorage.saveEssayState(essayId, current);
+      });
+
+      dom.webEssaysContainer.addEventListener("click", (e) => {
+        const previewBtn = e.target.closest("[data-preview-essay]");
+        if (previewBtn) {
+          const essayId = previewBtn.dataset.previewEssay;
+          const editor = dom.webEssaysContainer.querySelector(`[data-essay-editor="${essayId}"]`);
+          const box = dom.webEssaysContainer.querySelector(`[data-essay-preview-box="${essayId}"]`);
+          const frame = dom.webEssaysContainer.querySelector(`[data-essay-preview-frame="${essayId}"]`);
+          if (editor && box && frame) {
+            frame.setAttribute("srcdoc", editor.value);
+            box.classList.remove("hidden");
+          }
+          return;
+        }
+
+        const closePreviewBtn = e.target.closest("[data-close-preview]");
+        if (closePreviewBtn) {
+          const essayId = closePreviewBtn.dataset.closePreview;
+          const box = dom.webEssaysContainer.querySelector(`[data-essay-preview-box="${essayId}"]`);
+          if (box) box.classList.add("hidden");
+          return;
+        }
+
+        const resetCodeBtn = e.target.closest("[data-reset-essay-code]");
+        if (resetCodeBtn) {
+          const essayId = resetCodeBtn.dataset.resetEssayCode;
+          const essay = window.WebEssayRegistry.getAll().find((x) => x.id === essayId);
+          const editor = dom.webEssaysContainer.querySelector(`[data-essay-editor="${essayId}"]`);
+          if (essay && editor) {
+            editor.value = essay.starterTemplate;
+            const current = window.ProgressStorage.getEssayState(essayId);
+            current.draftCode = "";
+            window.ProgressStorage.saveEssayState(essayId, current);
+          }
+          return;
+        }
+
+        const toggleSolBtn = e.target.closest("[data-toggle-solution]");
+        if (toggleSolBtn) {
+          const essayId = toggleSolBtn.dataset.toggleSolution;
+          const panel = dom.webEssaysContainer.querySelector(`[data-solution-panel="${essayId}"]`);
+          if (!panel) return;
+          const willShow = panel.classList.contains("hidden");
+          panel.classList.toggle("hidden", !willShow);
+          toggleSolBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
+          toggleSolBtn.textContent = willShow
+            ? "إخفاء الحل النموذجي وشرح التاجات"
+            : "إظهار الحل النموذجي وشرح التاجات";
+          return;
+        }
+
+        const copySolBtn = e.target.closest("[data-copy-solution]");
+        if (copySolBtn) {
+          const essayId = copySolBtn.dataset.copySolution;
+          const essay = window.WebEssayRegistry.getAll().find((x) => x.id === essayId);
+          if (!essay) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(essay.modelCode).then(() => {
+              const prev = copySolBtn.textContent;
+              copySolBtn.textContent = "تم النسخ ✓";
+              setTimeout(() => {
+                copySolBtn.textContent = prev;
+              }, 1600);
+            });
+          }
+        }
+      });
+    }
   }
 
   // Initialize App
