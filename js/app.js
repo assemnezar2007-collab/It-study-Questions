@@ -622,16 +622,23 @@
         const donePercent = totalParts > 0 ? Math.round((doneCount / totalParts) * 100) : 0;
         const initialCode = saved.draftCode ? saved.draftCode : essay.starterTemplate;
 
-        const focusTagsHtml = essay.focusTags
-          .map((t) => `<span class="essay-tag-chip" dir="ltr">${escapeHtml(t)}</span>`)
-          .join("");
+        const focusTagsHtml = Array.isArray(essay.focusTags) && essay.focusTags.length > 0
+          ? `
+              <div class="essay-focus-wrap">
+                <span class="essay-focus-label">العناصر المطلوبة في الحل:</span>
+                <div class="essay-focus-tags">
+                  ${essay.focusTags.map((t) => `<span class="essay-tag-chip" dir="ltr">${escapeHtml(t)}</span>`).join("")}
+                </div>
+              </div>
+            `
+          : "";
 
         const partsHtml = essay.parts
           .map((part) => {
             const isChecked = checkedSet.has(part.id);
-            const tagsHtml = part.tags
-              .map((tag) => `<code class="part-tag-pill" dir="ltr">${escapeHtml(tag)}</code>`)
-              .join("");
+            const tagsHtml = Array.isArray(part.tags) && part.tags.length > 0
+              ? `<div class="part-tags-row" dir="ltr">${part.tags.map((tag) => `<code class="part-tag-pill" dir="ltr">${escapeHtml(tag)}</code>`).join("")}</div>`
+              : "";
             const reqsHtml = part.requirements
               .map((req) => `<li>${formatExplanation(req)}</li>`)
               .join("");
@@ -653,7 +660,7 @@
                   <span class="part-points-badge">${part.points} درجات</span>
                 </div>
 
-                <div class="part-tags-row" dir="ltr">${tagsHtml}</div>
+                ${tagsHtml}
 
                 <ul class="part-reqs-list">
                   ${reqsHtml}
@@ -687,10 +694,7 @@
               <p class="essay-title-en" dir="ltr">${escapeHtml(essay.titleEn)}</p>
               <p class="essay-scenario">${formatExplanation(essay.scenario)}</p>
 
-              <div class="essay-focus-wrap">
-                <span class="essay-focus-label">العناصر المطلوبة في الحل:</span>
-                <div class="essay-focus-tags">${focusTagsHtml}</div>
-              </div>
+              ${focusTagsHtml}
             </div>
 
             <div class="essay-checklist-progress">
@@ -705,11 +709,6 @@
 
             <div class="essay-parts-list">
               ${partsHtml}
-            </div>
-
-            <div class="essay-note-box">
-              <strong>تنبيه مهم:</strong>
-              <span>${formatExplanation(essay.importantNote)}</span>
             </div>
 
             <!-- Student Code Editor & Live Preview -->
@@ -763,6 +762,8 @@
               </div>
 
               <div class="essay-solution-panel hidden" data-solution-panel="${escapeHtml(essay.id)}">
+                ${essay.importantNote ? `<div class="essay-note-box"><strong>ملاحظة:</strong> <span>${formatExplanation(essay.importantNote)}</span></div>` : ""}
+
                 <div class="solution-code-header">
                   <h4>الحل النموذجي الكامل (Complete Model HTML Solution)</h4>
                   <button type="button" class="btn btn-ghost btn-sm" data-copy-solution="${escapeHtml(essay.id)}">نسخ الكود</button>
