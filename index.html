@@ -117,7 +117,7 @@
                 كل Session مستقلة تماماً ومبنية على محتواها العلمي مع شروحات مفصّلة بالعربية والإنجليزية لكل سؤال.
               </p>
             </div>
-            <div class="sessions-count-pill" id="sessionsCountPill" dir="ltr">5 Sessions</div>
+            <div class="sessions-count-pill" id="sessionsCountPill" dir="ltr">6 Sessions</div>
           </div>
 
           <div class="sessions-grid" id="sessionsGrid">
@@ -352,25 +352,25 @@
               <path d="M5 12h14" />
               <path d="m12 5 7 7-7 7" />
             </svg>
-            <span>العودة للرئيسية</span>
+            <span id="backFromWebEssaysText">العودة للرئيسية</span>
           </button>
 
           <div class="quiz-session-meta">
-            <span class="quiz-session-badge">أسئلة برمجة الويب</span>
-            <span class="quiz-counter" dir="ltr">HTML Practical Essays</span>
+            <span class="quiz-session-badge" id="webEssaysTopBadge">أسئلة برمجة الويب</span>
+            <span class="quiz-counter" id="webEssaysCountBadge" dir="ltr">HTML &amp; CSS Essays</span>
           </div>
         </div>
 
-        <div class="web-essays-hero">
-          <span class="section-eyebrow">تطبيق عملي — HTML</span>
+        <div class="web-essays-hero" id="webEssaysHero">
+          <span class="section-eyebrow">تطبيق عملي — HTML &amp; CSS</span>
           <h1 class="section-title">أسئلة برمجة الويب</h1>
           <p class="section-subtitle">
-            أسئلة مقالية عملية مقسّمة إلى أجزاء واضحة لتدريبك على كتابة صفحات HTML كاملة وتطبيق التاجات الأساسية بيدك، مع معاينة حية وحل نموذجي للمراجعة.
+            اختر السؤال المقالي الذي تريد التدرب عليه؛ كل سؤال مقسّم إلى أجزاء واضحة مع قائمة تحقق، محرر ومعاينة حية، وحل نموذجي للمراجعة.
           </p>
         </div>
 
         <div id="webEssaysContainer" class="web-essays-list">
-          <!-- Rendered dynamically from web-essays.js -->
+          <!-- Rendered dynamically from web-essays.js (Cards Grid -> Selected Essay Detail) -->
         </div>
       </div>
     </section>
@@ -394,6 +394,7 @@
   <script src="js/data/session3.js"></script>
   <script src="js/data/session4.js"></script>
   <script src="js/data/session5.js"></script>
+  <script src="js/data/session6.js"></script>
   <script src="js/data/web-essays.js"></script>
 
   <!-- Core Application Logic -->

@@ -1268,6 +1268,25 @@ button {
   gap: 28px;
 }
 
+.essay-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.essay-select-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.status-badge.in-progress {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  border: 1px solid var(--primary-border);
+}
+
 .essay-card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
