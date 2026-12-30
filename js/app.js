@@ -103,13 +103,14 @@
   }
 
   /**
-   * Escapes HTML safely, highlights **key terms**, and renders `inline code`.
+   * Escapes HTML safely, highlights **key terms**, renders *italic*, and renders `inline code`.
    */
   function formatExplanation(text) {
     const safe = escapeHtml(text);
     return safe
       .replace(/`([^`]+)`/g, '<code class="inline-code" dir="ltr">$1</code>')
-      .replace(/\*\*(.+?)\*\*/g, '<mark class="term-highlight">$1</mark>');
+      .replace(/\*\*(.+?)\*\*/g, '<mark class="term-highlight">$1</mark>')
+      .replace(/\*(.+?)\*/g, "<em>$1</em>");
   }
 
   function getCheckIconSvg() {
@@ -773,6 +774,7 @@
             <span class="meta-chip" dir="ltr">${escapeHtml(essay.badge)}</span>
             <span class="meta-chip">${escapeHtml(essay.level)}</span>
             <span class="meta-chip essay-points-chip">${essay.totalPoints} درجة · ${totalParts} أجزاء</span>
+            ${essay.pdfUrl ? `<a class="meta-chip" href="${escapeHtml(essay.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-hover); border: 1px solid var(--primary-border); background: var(--primary-soft);">📄 فتح نسخة PDF</a>` : ""}
           </div>
 
           <h2 class="essay-title">${escapeHtml(essay.title)}</h2>
