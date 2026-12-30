@@ -360,184 +360,117 @@ body {
 </body>
 </html>`
   });
-  /* ==================== ESSAY QUESTION 3 (HTML Sections 1, 2 & 3) ==================== */
+  /* ==================== ESSAY QUESTION 3 (HTML Sections 1, 2 & 3 — Simplified) ==================== */
   global.WebEssayRegistry.register({
     id: "web-essay-3",
     number: 3,
     cardLabel: "السؤال الثالث",
     badge: "Essay Question 03",
-    level: "HTML شامل — السكاشن 1 و 2 و 3",
-    totalPoints: 45,
+    level: "HTML أساسيات — السكاشن 1 و 2 و 3",
+    totalPoints: 20,
     pdfUrl: "Web_Programming_Sections_1_2_3_Question.pdf",
-    title: "مشروع تطبيقي شامل: بناء صفحة موقع وظائف وكتب (TalentLink Hub) باستخدام HTML",
-    titleEn: "Comprehensive HTML Project (Sections 1, 2 & 3): Build the TalentLink Hub Page",
+    title: "سؤال تطبيقي بسيط: إنشاء صفحة (My Web Page) بأساسيات HTML",
+    titleEn: "Simple HTML Practice (Sections 1, 2 & 3): Create My Web Page",
     cardDescription:
-      "سؤال تطبيقي متكامل يجمع كل موضوعات السكاشن الثلاثة الأولى في HTML: البنية وبيانات الرأس، تنسيق النصوص والخطوط والألوان والصور والفواصل والتعليقات، والروابط والقوائم والجداول بخصائصها.",
+      "تدريب سهل ومباشر يختبر المفاهيم الأساسية فقط في السكاشن الثلاثة الأولى: الهيكل الأساسي، عنوان وفقرة، تنسيق بسيط وصورة، رابط وقائمة، وجدول صغير.",
     scenario:
-      "مطلوب منك تصميم صفحة ويب متكاملة لمنصة **TalentLink Hub** (تجمع بين تعريف المنصة، كتاب مرشّح للتطوير المهني، قائمة الخدمات وخطوات التقديم، وجدول للوظائف المتاحة) باستخدام **HTML فقط** اعتماداً على ما درسته في **السكاشن الثلاثة الأولى**. فكّر في الوسوم والسمات الأنسب لتنفيذ كل جزء من المواصفات التالية بدقة وتنظيم:",
+      "مطلوب منك كتابة كود HTML **بسيط** لصفحة ويب شخصية تطبّق فيها أهم المفاهيم الأساسية من **السكاشن الثلاثة الأولى** فقط. نفّذ الأجزاء الأربعة التالية بهدوء وبأبسط طريقة:",
     parts: [
       {
         id: "part-1",
         number: 1,
-        points: 6,
-        title: "الهيكل القياسي وبيانات رأس الصفحة (من Section 1)",
+        points: 5,
+        title: "الهيكل الأساسي للصفحة (Section 1)",
         requirements: [
-          "اكتب البنية الأساسية الكاملة لمستند HTML5 مع تحديد أن لغة الصفحة هي الإنجليزية.",
-          "اجعل اسم الصفحة الظاهر في شريط تبويب المتصفح **TalentLink Hub**.",
-          "أضف في قسم الرأس بيانات وصفية غير ظاهرة للمستخدم توضّح: ترميز الحروف العالمي، وصف الصفحة، الكلمات المفتاحية، اسم المؤلف، وإعدادات عرض الصفحة على مختلف الشاشات (Viewport)."
+          "اكتب البنية الأساسية لملف HTML واجعل عنوان الصفحة في تبويب المتصفح **My Web Page**.",
+          "ضع عنواناً رئيسياً باسم **Welcome to My Page** وأسفله فقرة تعريفية قصيرة عن نفسك أو اهتماماتك."
         ]
       },
       {
         id: "part-2",
         number: 2,
-        points: 6,
-        title: "العنوان الرئيسي، التوسيط، الخطوط والألوان، والتعليقات (من Sections 1 & 2)",
+        points: 5,
+        title: "تنسيق بسيط وصورة (Section 2)",
         requirements: [
-          "أضف تعليقاً برمجياً يوضّح بداية قسم الترحيب (بحيث لا يظهر في المتصفح).",
-          "في منتصف الصفحة تماماً، اعرض عنواناً رئيسياً باسم **Welcome to TalentLink Hub** بحيث يكون مائلاً وتظهر كلمتا **TalentLink Hub** مميزتَين بخلفية صفراء.",
-          "أضف أسفله تلميحاً نصياً يظهر عند الوقوف بالماوس على أحد العناوين الفرعية، واستخدم خطاً فاصلاً أفقياً للفصل بين هذا القسم والقسم التالي."
+          "داخل الفقرة، اجعل كلمة مهمة بخط **عريض** وكلمة أخرى بخط **مائل**، ثم أضف خطاً فاصلاً أفقياً تحت الفقرة.",
+          "أضف تعليقاً برمجياً بسيطاً لا يظهر في المتصفح، ثم أضف صورة واحدة مع نص بديل يظهر إذا لم تتحمّل الصورة."
         ]
       },
       {
         id: "part-3",
         number: 3,
-        points: 9,
-        title: "قسم الكتاب المرشّح وتنسيق النصوص الكامل (من Section 2)",
+        points: 5,
+        title: "رابط وقائمة (Section 3)",
         requirements: [
-          "أضف عنواناً فرعياً لقسم الكتاب بلون مميز وحجم خط مناسب ونوع خط مخصص (باستخدام HTML فقط دون CSS).",
-          "اكتب فقرة وصفية قصيرة عن كتاب **The Adventure Begins** توظّف فيها تنسيقات HTML التالية بشكل منطقي: نص **عريض**، نص **مهم**، نص **مائل**، نص **مؤكَّد**، نص **مظلَّل**، نص **أصغر حجماً**، **حروف سفلية** (مثل صيغة كيميائية أو رمز)، و**حروف علوية** (مثل رقم طبعة أو أس).",
-          "اعرض سعر الكتاب الأصلي بحيث يظهر **مشطوباً** بجوار السعر الجديد بعد الخصم بحيث يظهر **مسطَّراً/مضافاً**، مع استخدام فاصل سطر واحد للنزول لسطر جديد داخل نفس الفقرة."
+          "أضف رابطاً قابلاً للنقر ينقل المستخدم إلى موقع Google.",
+          "أنشئ قائمة غير مرتّبة بنقاط تحتوي على 3 مواد تذاكرها أو 3 هوايات (مثل: HTML و CSS و Networking)."
         ]
       },
       {
         id: "part-4",
         number: 4,
-        points: 6,
-        title: "عرض صورة الكتاب (من Section 2)",
+        points: 5,
+        title: "جدول صغير (Section 3)",
         requirements: [
-          "أضف صورة لغلاف الكتاب داخل الصفحة (مع افتراض وجود ملف الصورة في نفس مجلد ملف HTML).",
-          "حدّد لها عرضاً وارتفاعاً مناسبَين، ولا تنسَ إضافة نص بديل يظهر فقط إذا حدث خطأ في تحميل الصورة."
-        ]
-      },
-      {
-        id: "part-5",
-        number: 5,
-        points: 8,
-        title: "الروابط والقوائم المرتبة وغير المرتبة (من Section 3)",
-        requirements: [
-          "أضف رابطاً قابلاً للنقر داخل فقرة تعريفية ينقل الزائر إلى صفحة الأعمال أو الموقع الخارجي.",
-          "أنشئ قائمة **غير مرتّبة** بعنوان **Our Services** تضم ثلاث خدمات: *Web development* و *Marketing* و *Brand identity*.",
-          "أنشئ قائمة **مرتّبة** بالأرقام بعنوان **How to Apply** تضم ثلاث خطوات: *Create your profile* و *Choose a suitable job* و *Submit your application*."
-        ]
-      },
-      {
-        id: "part-6",
-        number: 6,
-        points: 10,
-        title: "جدول الوظائف المتاحة بخصائصه الكاملة (من Section 3)",
-        requirements: [
-          "أضف عنواناً في منتصف الصفحة باسم **Job Listings** بخط مائل ومظلّل.",
-          "أنشئ جدولاً يحتوي على صف عناوين رئيسية مكون من 3 أعمدة: **Job Title** و **Location** و **Apply Now**.",
-          "أضف 3 صفوف بيانات: (Software Developer — Cairo, Egypt — رابط Apply)، (Financial Analyst — Chicago, IL — رابط Apply)، و(Marketing Specialist — Los Angeles, CA — رابط Apply).",
-          "طبّق على الجدول خصائص HTML الأساسية لتنسيقه: **سُمك الحدود**، **العرض**، **الارتفاع**، **المسافة بين المحتوى وحدود الخلية**، **المسافة بين الخلايا**، **لون الخلفية**، و**المحاذاة الأفقية** في المنتصف."
+          "أنشئ جدولاً بسيطاً بحدود ظاهرة يتكون من عمودين: **Name** و **Age**.",
+          "أضف صفّين فقط للبيانات (مثلاً: Ahmed / 22 و Ali / 30)."
         ]
       }
     ],
     importantNote:
-      "ملاحظة للامتحان: في السكاشن الثلاثة الأولى تم استخدام الوسوم الكلاسيكية مثل `<center>` و `<font>` وخصائص الجدول (`bgcolor`, `align`, `cellpadding`, `cellspacing`, `border`) لأنها المطلوبة في المنهج الحالي؛ بينما في المشاريع الاحترافية الحديثة يُفضَّل تنفيذ التنسيق عبر **CSS**.",
+      "فكرة السؤال: مش مطلوب منك حفظ خصائص كتير أو تعقيد الكود — المهم تتأكد إنك فاهم **الوسوم الأساسية**: الهيكل (`html / head / title / body`)، النص (`h1 / p / b / i / hr`)، الصورة (`img src alt`)، الرابط (`a href`)، القائمة (`ul / li`)، والجدول (`table / tr / th / td`).",
     tagsSummary: [
-      { tag: "<meta ...>", role: "وسم ذاتي الإغلاق داخل <head> لتحديد charset و description و keywords و author و viewport." },
-      { tag: "<b> / <strong> | <i> / <em>", role: "<b> عريض و<strong> مهم، و<i> مائل و<em> مؤكَّد (توكيد معنوي)." },
-      { tag: "<del> / <ins> | <sub> / <sup>", role: "<del> نص محذوف مشطوب، <ins> نص مُضاف مسطَّر، <sub> سفلي، و<sup> علوي." },
-      { tag: "<mark> / <small>", role: "<mark> لتمييز النص بخلفية صفراء، و<small> لعرض نص أصغر حجماً." },
-      { tag: "<hr> / <br> / <center>", role: "<hr> خط فاصل أفقي، <br> سطر جديد، و<center> توسيط المحتوى في الصفحة." },
-      { tag: "<font color size face>", role: "تحديد لون الخط وحجمه ونوعه (مطلوب في Section 2)." },
-      { tag: "<img src alt width height>", role: "وسم فارغ بدون إغلاق لعرض الصور مع مسار الملف والنص البديل والأبعاد." },
-      { tag: "<a href=\"...\">", role: "إنشاء رابط تشعبي ينقل المستخدم إلى صفحة أخرى عبر السمة href." },
-      { tag: "<ul> / <ol> / <li>", role: "<ul> قائمة غير مرتّبة بنقاط، <ol> قائمة مرتّبة بأرقام، و<li> لكل عنصر." },
-      { tag: "<table> <tr> <th> <td>", role: "إنشاء الجداول مع خصائص border و width و height و cellpadding و cellspacing و bgcolor و align." }
+      { tag: "<html> <head> <title> <body>", role: "الهيكل الأساسي لأي صفحة HTML." },
+      { tag: "<h1> / <p>", role: "عنوان رئيسي للصفحة وفقرة نصية." },
+      { tag: "<b> / <i> / <hr>", role: "نص عريض، نص مائل، وخط فاصل أفقي." },
+      { tag: "<!-- ... -->", role: "تعليق برمجي لا يظهر في المتصفح." },
+      { tag: "<img src alt>", role: "عرض صورة مع نص بديل عند حدوث خطأ." },
+      { tag: "<a href=\"...\">", role: "رابط تشعبي ينقل إلى صفحة أخرى." },
+      { tag: "<ul> / <li>", role: "قائمة غير مرتّبة بنقاط وعناصرها." },
+      { tag: "<table> <tr> <th> <td>", role: "جدول بسيط بصفوف وعناوين وخلايا بيانات." }
     ],
-    starterTemplate: `<!-- اكتب كود صفحة TalentLink Hub الكامل هنا بالاعتماد على السكاشن 1 و 2 و 3 -->\n`,
+    starterTemplate: `<!-- اكتب كود صفحة My Web Page البسيط هنا -->\n`,
     modelCode: `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="TalentLink Hub for jobs, services, and recommended books.">
-  <meta name="keywords" content="HTML, Jobs, TalentLink, Books, Services">
-  <meta name="author" content="IT Student">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TalentLink Hub</title>
+  <title>My Web Page</title>
 </head>
 <body>
-  <!-- Welcome Section -->
-  <center>
-    <h1><i>Welcome to <mark>TalentLink Hub</mark></i></h1>
-    <p>
-      At TalentLink Hub, we connect talented individuals with great career opportunities.
-      Explore our services and open roles, or
-      <a href="https://example.com/work">view our work now!</a>
-    </p>
-  </center>
-
-  <h2 title="Platform overview and featured career guide">About This Platform</h2>
-  <hr>
-
-  <!-- Featured Book Section (Section 2 Formatting) -->
-  <h3><font color="red" size="5" face="Georgia">Recommended Book</font></h3>
+  <h1>Welcome to My Page</h1>
   <p>
-    <b>Book Title:</b> <strong>"The Adventure Begins"</strong> —
-    an <i>exciting</i> and <em>thrilling</em> guide for 2<sup>nd</sup> edition learners.<br>
-    Read the <mark>top chapter</mark> on teamwork (formula H<sub>2</sub>O analogy) and
-    review the <small>quick summary notes</small> at the end.<br>
-    <font color="red">Price:</font> <del>$29.99</del> &nbsp;
-    <font color="green">Discounted Price:</font> <ins>$19.99</ins>
+    Hello! I am an <b>IT student</b> learning <i>web programming</i> step by step.
   </p>
-
-  <!-- Image Element (empty tag, same folder) -->
-  <img src="book-cover.jpg" alt="The Adventure Begins Book Cover" width="220" height="260">
   <hr>
 
-  <!-- Lists Section (Section 3) -->
-  <h3><font color="red"><i>Our Services</i></font></h3>
+  <!-- Image Section -->
+  <img src="photo.jpg" alt="My Photo" width="200">
+  <br><br>
+
+  <!-- Link & List -->
+  <a href="https://www.google.com">Visit Google</a>
+
+  <h3>My Subjects</h3>
   <ul>
-    <li>Web development</li>
-    <li>Marketing</li>
-    <li>Brand identity</li>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>Networking</li>
   </ul>
 
-  <h3>How to Apply</h3>
-  <ol>
-    <li>Create your profile</li>
-    <li>Choose a suitable job</li>
-    <li>Submit your application</li>
-  </ol>
-  <hr>
-
-  <!-- Job Listings Table (Section 3) -->
-  <center>
-    <h3><i><mark>Job Listings</mark></i></h3>
-  </center>
-
-  <table border="1" width="600" height="240" cellpadding="10" cellspacing="5" bgcolor="#fff7ed" align="center">
+  <!-- Simple Table -->
+  <h3>Students</h3>
+  <table border="1" cellpadding="8">
     <tr>
-      <th>Job Title</th>
-      <th>Location</th>
-      <th>Apply Now</th>
+      <th>Name</th>
+      <th>Age</th>
     </tr>
     <tr>
-      <td>Software Developer</td>
-      <td>Cairo, Egypt</td>
-      <td><a href="https://example.com/apply/dev">Apply</a></td>
+      <td>Ahmed</td>
+      <td>22</td>
     </tr>
     <tr>
-      <td>Financial Analyst</td>
-      <td>Chicago, IL</td>
-      <td><a href="https://example.com/apply/analyst">Apply</a></td>
-    </tr>
-    <tr>
-      <td>Marketing Specialist</td>
-      <td>Los Angeles, CA</td>
-      <td><a href="https://example.com/apply/marketing">Apply</a></td>
+      <td>Ali</td>
+      <td>30</td>
     </tr>
   </table>
 </body>
