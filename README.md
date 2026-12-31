@@ -19,6 +19,7 @@ mozakara-it/
     │   ├── session5.js   # أسئلة IT Session 5 (Web Programming Lecture 1، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
     │   ├── session6.js   # أسئلة IT Session 6 (Web Programming Lecture 2، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
     │   ├── session7.js   # أسئلة IT Session 7 (CH03-IT Lecture 02: Data Comm & Networking، 10 أسئلة: 5 Easy, 3 Medium, 2 Hard)
+    │   ├── session8.js   # أسئلة IT Session 8 (Computer Architecture، 30 سؤال: 15 Easy, 7 Medium, 8 Hard)
     │   └── web-essays.js # أسئلة برمجة الويب المقالية (السؤال الأول HTML + الثاني HTML & CSS + الثالث سكاشن 1-3)
     ├── storage.js        # حفظ واسترجاع أعلى النتائج وتاريخ آخر محاولة عبر LocalStorage
     └── app.js            # محرك الاختبار ولوحة النتائج والمراجعة

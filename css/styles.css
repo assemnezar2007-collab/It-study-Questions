@@ -876,7 +876,7 @@ button {
 .quiz-progress-steps {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  gap: 6px;
+  gap: clamp(2px, 0.5vw, 6px);
   margin-top: 10px;
 }
 
